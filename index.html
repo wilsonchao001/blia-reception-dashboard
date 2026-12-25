@@ -360,6 +360,16 @@
     }
 
     loadData();
+
+    // 畫面顯示中，每 60 秒自動更新一次（30000 為 30 秒）
+    setInterval(function() {
+      if (!document.hidden) loadData();
+    }, 30000);
+
+    // 手機解鎖或從 LINE 切回網頁時，立刻更新一次
+    document.addEventListener('visibilitychange', function() {
+      if (!document.hidden) loadData();
+    });
   </script>
 </body>
 </html>
